@@ -1,0 +1,12 @@
+﻿dataset,policy,event,triggers,resident_marks,hbm_skips,dram_deletions,demand_revokes
+SWE-smith,Compaction,compaction,197,11245,1485,9760,0
+SWE-smith,Extended,compaction,197,11245,1485,9760,0
+OpenHands 摘要,Compaction,compaction,174,34936,34635,0,0
+OpenHands 摘要,Extended,compaction,174,34936,34635,0,0
+Kimi Code,Compaction,compaction,2,2794,1478,1316,0
+Kimi Code,Extended,compaction,2,2794,1478,1316,0
+OpenHands 遮盖,Extended,observation_masking,8223,535974,535725,0,0
+FreeInference 全量,Compaction,compaction,463,3678553,1591416,2083946,177
+FreeInference 全量,Extended,compaction,463,3695352,1604877,2087284,177
+FreeInference 全量,Extended,dropped_turns,3985,17848149,13575734,4244587,27472
+FreeInference 全量,Extended,tool_result,6106,6507790,4988160,1510718,8912

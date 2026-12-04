@@ -2,6 +2,11 @@
 
 [完整写入和前缀命中对照](../README.md#旧块回收实测)
 
+- [扩展策略汇总](extended-replay.csv)
+- [FreeInference 逐周结果](freeinference-by-week.csv)
+- [各类上下文变化的处理量](event-breakdown.csv)
+- [78 个压力调度](pressure-sweep.csv)
+
 [OpenHands 工具遮盖](openhands.json)和 [Exgentic](exgentic.json) 的 JSON 给出三种策略的命中、写入量和淘汰统计。`pct` 是连续前缀命中 token 占全部输入 token 的比例，`writes` 是 HBM→DRAM 写入块次，`hbm_skips_needed_later` 用于事后核对被丢掉的块后来是否再被请求。
 
 | 轨迹 | 回放配置 |

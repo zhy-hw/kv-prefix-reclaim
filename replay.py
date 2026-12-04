@@ -64,6 +64,10 @@ def replay(trace, hbm_capacity, dram_capacity, block_tokens, policy):
                 else:
                     continue
                 marks.add(block)
+        if row.get("event_only"):
+            if prompt or tokens:
+                raise ValueError(f"Event at record {slot + 1} contains a model input")
+            continue
         prior[scope, row.get("stream", "")] = prompt
 
         continuous = True
