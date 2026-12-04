@@ -1,0 +1,5 @@
+{"scope":"demo","stream":"side","blocks":["U","UV"]}
+{"scope":"demo","stream":"agent","blocks":["A","AB"]}
+{"scope":"demo","stream":"agent","blocks":["A","AX"],"context_changed":true}
+{"scope":"demo","stream":"pressure","blocks":["W","WY"]}
+{"scope":"demo","stream":"agent","blocks":["A","AX"]}

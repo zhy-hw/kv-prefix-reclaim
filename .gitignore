@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.env*
+data/
+traces/
+*.parquet
+*.npz
+*.i32
+*.gz
+*.duckdb

@@ -1,0 +1,41 @@
+{
+  "lru": {
+    "hbm_hits": 265142,
+    "dram_hits": 6215,
+    "writes": 459619,
+    "dram_evictions": 436450,
+    "hbm_choices": 459619,
+    "hbm_skips": 0,
+    "dram_marked_drops": 0,
+    "hbm_skips_needed_later": 0,
+    "marks_in_hbm": 0,
+    "marks_in_dram": 0,
+    "pct": 36.986376405726745
+  },
+  "priority": {
+    "hbm_hits": 257529,
+    "dram_hits": 0,
+    "writes": 42046,
+    "dram_evictions": 25092,
+    "hbm_choices": 467190,
+    "hbm_skips": 425144,
+    "dram_marked_drops": 0,
+    "hbm_skips_needed_later": 15126,
+    "marks_in_hbm": 425410,
+    "marks_in_dram": 0,
+    "pct": 35.10159874036934
+  },
+  "filter": {
+    "hbm_hits": 265136,
+    "dram_hits": 439,
+    "writes": 49157,
+    "dram_evictions": 31754,
+    "hbm_choices": 459619,
+    "hbm_skips": 410462,
+    "dram_marked_drops": 2474,
+    "hbm_skips_needed_later": 7106,
+    "marks_in_hbm": 422800,
+    "marks_in_dram": 2610,
+    "pct": 36.19828091389159
+  }
+}
