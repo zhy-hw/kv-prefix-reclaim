@@ -27,7 +27,7 @@ def select_block(resident, marked_heap, marks, prioritize):
 def replay(trace, hbm_capacity, dram_capacity, block_tokens, policy):
     if min(hbm_capacity, dram_capacity, block_tokens) <= 0:
         raise ValueError("Capacities and block size must be positive")
-    if policy not in {"lru", "old-first", "lru-filter"}:
+    if policy not in {"lru", "old-first", "lru-filter", "immediate"}:
         raise ValueError(f"Unknown policy: {policy}")
     hbm, dram = OrderedDict(), OrderedDict()
     marked_hbm, marked_dram = [], []
@@ -55,6 +55,12 @@ def replay(trace, hbm_capacity, dram_capacity, block_tokens, policy):
                     common += 1
                 candidates = previous[common:]
             for block in candidates:
+                if policy == "immediate":
+                    if not row.get("event_only"):
+                        raise ValueError("Immediate reclaim requires an explicit event-only record")
+                    hbm.pop(block, None)
+                    dram.pop(block, None)
+                    continue
                 if block in marks:
                     continue
                 if block in hbm:
@@ -109,7 +115,7 @@ def main():
     parser.add_argument("--hbm-blocks", type=int, default=5425)
     parser.add_argument("--dram-blocks", type=int, default=16954)
     parser.add_argument("--block-tokens", type=int, default=128)
-    parser.add_argument("--policy", choices=("lru", "old-first", "lru-filter", "all"), default="all")
+    parser.add_argument("--policy", choices=("lru", "old-first", "lru-filter", "immediate", "all"), default="all")
     args = parser.parse_args()
     policies = ("lru", "old-first", "lru-filter") if args.policy == "all" else (args.policy,)
     result = {

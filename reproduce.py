@@ -10,7 +10,7 @@ from replay import replay
 
 
 EXPECTED = {
-    "kimi": (3522, (2104435, 2102957), (91.59542643187655, 91.59542643187655)),
+    "kimi": (3522, (2104435, 2102957, None, 2102957), (91.59542643187655, 91.59542643187655, None, 91.59542643187655)),
     "swe_smith_169": (2412, (281980, 280495), (81.63558585718756, 81.63558585718756)),
     "swe_smith_34": (508, (9090, 6995, 7475), (81.52209932660985,) * 3),
     "openhands_summary": (4570, (58457, 23818), (92.04368715549697,) * 2),
@@ -32,7 +32,7 @@ def run(data_dir, case):
                    "old_blocks": marks[offset:offset + count].tolist(), "event_only": not tokens}
 
     found = {}
-    for policy, expected_write, expected_hit in zip(("lru", "old-first", "lru-filter"), writes, hits):
+    for policy, expected_write, expected_hit in zip(("lru", "old-first", "lru-filter", "immediate"), writes, hits):
         if expected_write is None:
             continue
         result = replay(stream(), 5425, 16954, 128, policy)
